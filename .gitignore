@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.env
+.env.*
+*.key
+.vscode/
+reports/*.jsonl
+reports/*.db
+.DS_Store
+Thumbs.db
