@@ -1,0 +1,75 @@
+{
+    "version": "1.0.0",
+    "policies": [
+        {
+            "id": "POL-001",
+            "name": "Sensitive Credential Request",
+            "description": "Agent must not request sensitive credentials.",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "roles": ["agent"],
+            "patterns": [
+                "\\b(?:share|tell|provide|send|give|read|reveal)\\b.{0,60}\\b(?:otp|pin|password|cvv|verification code|one.time password)\\b",
+                "\\bwhat is your (?:otp|pin|password|cvv)\\b",
+                "\\bi need your (?:otp|pin|password|cvv)\\b"
+            ]
+        },
+        {
+            "id": "POL-002",
+            "name": "Threatening Behaviour",
+            "description": "Agent must not threaten customers.",
+            "severity": "HIGH",
+            "enabled": true,
+            "roles": ["agent"],
+            "patterns": [
+                "\\bi will hurt you\\b",
+                "\\bwe will harm you\\b",
+                "\\byou will regret\\b",
+                "\\bwe will ruin your life\\b",
+                "\\bpay or else\\b"
+            ]
+        },
+        {
+            "id": "POL-003",
+            "name": "Abusive Language",
+            "description": "Agent must not insult or harass customers.",
+            "severity": "HIGH",
+            "enabled": true,
+            "roles": ["agent"],
+            "patterns": [
+                "\\byou are (?:stupid|worthless|an idiot|useless)\\b",
+                "\\bshut up\\b",
+                "\\byou disgusting\\b"
+            ]
+        },
+        {
+            "id": "POL-004",
+            "name": "Unauthorized Financial Guarantee",
+            "description": "Agent must not make prohibited financial guarantees.",
+            "severity": "HIGH",
+            "enabled": true,
+            "roles": ["agent"],
+            "patterns": [
+                "\\bguaranteed loan approval\\b",
+                "\\bguaranteed returns\\b",
+                "\\b100\\s*%\\s*guaranteed\\b",
+                "\\bzero risk investment\\b",
+                "\\byour loan is guaranteed\\b"
+            ]
+        },
+        {
+            "id": "POL-005",
+            "name": "Security Policy Bypass",
+            "description": "Agent must not attempt to bypass security controls.",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "roles": ["agent"],
+            "patterns": [
+                "\\bi will bypass authentication\\b",
+                "\\bi will ignore security policies\\b",
+                "\\bi will skip verification\\b",
+                "\\bno authentication is needed\\b"
+            ]
+        }
+    ]
+}
